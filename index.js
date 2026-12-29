@@ -6,8 +6,9 @@ import { initSounds, playSound } from "./src/engine/soundHandler.js";
 
 const TAU = Math.PI * 2;
 const FRAME_MS = 1000 / 60;
-const MISSILE_SPEED = 300; // px per second (was 5 px/frame)
-const ENEMY_SPEED = 60; // px per second (was 1 px/frame)
+// Speeds are px per frame (dt = 1.0 at 60 fps) — same as the original algorithm
+const MISSILE_SPEED = 5;
+const ENEMY_SPEED = 1;
 const ENEMY_SPAWN_INTERVAL = 1000; // ms
 const PLAYER_RADIUS = 10;
 const MISSILE_RADIUS = 5;
