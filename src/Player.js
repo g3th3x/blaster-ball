@@ -1,4 +1,4 @@
-import { playSound, stopSound } from "./engine/soundHandler.js";
+const TAU = Math.PI * 2;
 
 export class Player {
   constructor(x, y, radius, color) {
@@ -7,13 +7,10 @@ export class Player {
     this.radius = radius;
     this.color = color;
   }
-  sound(sound, volume) {
-    stopSound(sound);
-    playSound(sound, volume);
-  }
+
   draw(ctx) {
     ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+    ctx.arc(this.x, this.y, this.radius, 0, TAU);
     ctx.fillStyle = this.color;
     ctx.fill();
   }
