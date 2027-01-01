@@ -236,7 +236,7 @@ window.addEventListener("load", () => {
             enemy.targetRadius = enemy.radius - 10
         } else {
             // Remove the enemy from the scene altogether
-            currentScore += 5
+            currentScore += 15
             currentScoreEl.textContent = currentScore
             enemy.dead = true
         }
