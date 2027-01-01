@@ -292,7 +292,7 @@ window.addEventListener("load", () => {
                 const dist = Math.hypot(enemy.x - wave.x, enemy.y - wave.y)
                 if (dist - enemy.radius <= wave.radius) {
                     enemy.dead = true
-                    currentScore += 15
+                    currentScore += 10
                     currentScoreEl.textContent = currentScore
                 }
             }
