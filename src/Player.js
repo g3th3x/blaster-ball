@@ -1,17 +1,17 @@
-const TAU = Math.PI * 2;
+const TAU = Math.PI * 2
 
 export class Player {
-  constructor(x, y, radius, color) {
-    this.x = x;
-    this.y = y;
-    this.radius = radius;
-    this.color = color;
-  }
+    constructor(x, y, radius, color) {
+        this.x = x
+        this.y = y
+        this.radius = radius
+        this.color = color
+    }
 
-  draw(ctx) {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, TAU);
-    ctx.fillStyle = this.color;
-    ctx.fill();
-  }
+    draw(ctx) {
+        ctx.beginPath()
+        ctx.arc(this.x, this.y, this.radius, 0, TAU)
+        ctx.fillStyle = this.color
+        ctx.fill()
+    }
 }
