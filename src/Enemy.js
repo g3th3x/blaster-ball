@@ -5,6 +5,7 @@ export class Enemy {
         this.x = x
         this.y = y
         this.radius = radius
+        this.targetRadius = radius
         this.color = color
         this.velocity = { x: vx, y: vy }
         this.dead = false
@@ -19,6 +20,10 @@ export class Enemy {
 
     update(ctx, dt) {
         this.draw(ctx)
+        // Smoothly shrink toward the target radius (replaces the old GSAP tween)
+        if (this.radius > this.targetRadius) {
+            this.radius = Math.max(this.targetRadius, this.radius - 0.5 * dt)
+        }
         this.x += this.velocity.x * dt
         this.y += this.velocity.y * dt
     }

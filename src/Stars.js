@@ -20,7 +20,7 @@ export class Stars {
         ctx.fillStyle = "white"
         for (const s of this.stars) {
             // Smooth twinkle: alpha oscillates between ~0.15 and 1
-          ctx.globalAlpha = 0.575 + 0.425 * Math.sin(time * s.speed + s.phase)
+            ctx.globalAlpha = 0.575 + 0.425 * Math.sin(time * s.speed + s.phase)
             ctx.beginPath()
             ctx.arc(s.rx * width, s.ry * height, s.radius, 0, TAU)
             ctx.fill()

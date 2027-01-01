@@ -10,9 +10,6 @@
           href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Ccircle%20cx='8'%20cy='8'%20r='7'%20fill='%23f97316'/%3E%3C/svg%3E"/>
     <link rel="stylesheet" href="tailwind-subset.css"/>
     <link rel="stylesheet" href="style.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"
-            integrity="sha512-f8mwTB+Bs8a5c46DEm7HQLcJuHMBaH/UFlcgyetMqqkvTcYg4g5VXsYR71b3qC82lZytjNYvBj2pf0VekA9/FQ=="
-            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script type="module" src="index.js"></script>
 </head>
 
@@ -26,9 +23,11 @@
 </div>
 
 <div class="fixed inset-0 flex items-center justify-center select-none hidden" id="pauseWindow">
-    <div class="text-center">
-        <h1 class="text-6xl font-bold text-white">PAUSE</h1>
-        <p class="text-sm text-gray-400 mt-2">Press P to resume</p>
+    <div class="bg-white max-w-md w-full p-6 text-center">
+        <p class="text-sm text-gray-700 mb-4">PAUSE</p>
+        <div>
+            <p class="text-sm text-gray-400 mt-2">Press P to resume</p>
+        </div>
     </div>
 </div>
 
@@ -55,6 +54,7 @@
         </div>
         <div class="self-auto mb-4">
             <p class="text-sm text-gray-700 mb-4">Volume</p>
+            <label for="soundVolumeEl"></label>
             <input type="range" min="0" max="10" step="1" value="10" id="soundVolumeEl">
         </div>
         <div class="self-auto mb-8">

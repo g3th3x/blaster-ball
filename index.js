@@ -6,15 +6,16 @@ import { Stars } from "./src/Stars.js"
 import { Shockwave } from "./src/Shockwave.js"
 import { initSounds, playSound } from "./src/engine/soundHandler.js"
 
-const TAU = Math.PI * 2
 const FRAME_MS = 1000 / 60
 // Speeds are px per frame (dt = 1.0 at 60 fps) — same as the original algorithm
-const MISSILE_SPEED = 5
-const ENEMY_SPEED = 1
+let missileSpeed = 5
+let enemySpeed = 1
 const ENEMY_SPAWN_INTERVAL = 1000 // ms
 const PLAYER_RADIUS = 10
 const MISSILE_RADIUS = 5
 const BOMB_SCORE = 1000 // score needed to unlock the B-key blast
+const SPEED_BOOST_SCORE = 500 // score interval at which missile/enemy speeds increase
+const SPEED_BOOST = 0.1
 
 window.addEventListener("load", () => {
     const cvs = document.querySelector("canvas")
@@ -54,10 +55,11 @@ window.addEventListener("load", () => {
     let missiles = []
     let enemies = []
     let particles = []
-    let shockwaves = []
+    let shockwave = []
     let stars = new Stars()
     let bombUnlocked = false
     let bombThreshold = BOMB_SCORE // next score that unlocks a blast
+    let speedBoostThreshold = SPEED_BOOST_SCORE // next score that boosts speeds
 
     // Object pools to reduce GC pressure
     const missilePool = []
@@ -87,9 +89,12 @@ window.addEventListener("load", () => {
         missiles = []
         enemies = []
         particles = []
-        shockwaves = []
+        shockwave = []
         bombUnlocked = false
         bombThreshold = BOMB_SCORE
+        speedBoostThreshold = SPEED_BOOST_SCORE
+        missileSpeed = 5
+        enemySpeed = 1
         currentScore = 0
         spawnTimer = 0
 
@@ -124,13 +129,22 @@ window.addEventListener("load", () => {
         bombHintEl.classList.remove("hidden")
     }
 
+    function applySpeedBoost() {
+        // Boost speeds at every 500-point milestone (500, 1000, 1500, ...)
+        while (currentScore >= speedBoostThreshold) {
+            missileSpeed += SPEED_BOOST
+            enemySpeed += SPEED_BOOST
+            speedBoostThreshold += SPEED_BOOST_SCORE
+        }
+    }
+
     function detonateBomb() {
         if (!bombUnlocked || !isRunning || isPause || isGameOver) return
         bombUnlocked = false
         bombThreshold += BOMB_SCORE // next blast unlocks at the next 1000 points
         bombHintEl.classList.add("hidden")
         const maxRadius = Math.hypot(cvs.width, cvs.height)
-        shockwaves.push(new Shockwave(player.x, player.y, maxRadius))
+        shockwave.push(new Shockwave(player.x, player.y, maxRadius))
         playSound("blast", volume)
     }
 
@@ -160,8 +174,8 @@ window.addEventListener("load", () => {
             cvs.height / 2,
             MISSILE_RADIUS,
             "white",
-            Math.cos(angle) * MISSILE_SPEED,
-            Math.sin(angle) * MISSILE_SPEED
+            Math.cos(angle) * missileSpeed,
+            Math.sin(angle) * missileSpeed
         )
         missiles.push(missile)
 
@@ -191,8 +205,8 @@ window.addEventListener("load", () => {
                 y,
                 radius,
                 color,
-                Math.cos(angle) * ENEMY_SPEED,
-                Math.sin(angle) * ENEMY_SPEED
+                Math.cos(angle) * enemySpeed,
+                Math.sin(angle) * enemySpeed
             )
         )
     }
@@ -219,10 +233,10 @@ window.addEventListener("load", () => {
             // Shrink the enemy
             currentScore += 10
             currentScoreEl.textContent = currentScore
-            gsap.to(enemy, { radius: enemy.radius - 10 })
+            enemy.targetRadius = enemy.radius - 10
         } else {
             // Remove the enemy from the scene altogether
-            currentScore += 15
+            currentScore += 5
             currentScoreEl.textContent = currentScore
             enemy.dead = true
         }
@@ -266,9 +280,9 @@ window.addEventListener("load", () => {
 
         player.draw(ctx)
 
-        // Shockwaves: expanding rings that destroy every enemy they catch
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-            const wave = shockwaves[i]
+        // shockwave: expanding rings that destroy every enemy they catch
+        for (let i = shockwave.length - 1; i >= 0; i--) {
+            const wave = shockwave[i]
             wave.update(ctx, dt)
 
             for (let j = enemies.length - 1; j >= 0; j--) {
@@ -283,10 +297,11 @@ window.addEventListener("load", () => {
                 }
             }
 
-            if (wave.dead) shockwaves.splice(i, 1)
+            if (wave.dead) shockwave.splice(i, 1)
         }
 
         unlockBomb()
+        applySpeedBoost()
 
         // Particles: remove dead ones (reverse pass keeps indices valid)
         for (let i = particles.length - 1; i >= 0; i--) {
